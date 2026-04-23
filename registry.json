@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "@codyshanley",
+  "homepage": "https://codyshanley.com?utm_source=github&utm_medium=registry_homepage&utm_campaign=split-flap",
+  "items": [
+    {
+      "name": "split-flap",
+      "type": "registry:component",
+      "title": "Split-Flap Panel",
+      "description": "Solari-style split-flap display for React. CSS 3D, no canvas.",
+      "files": [
+        {
+          "path": "registry/split-flap/split-flap-slat.tsx",
+          "type": "registry:component",
+          "target": "components/split-flap-slat.tsx"
+        },
+        {
+          "path": "registry/split-flap/split-flap-display.tsx",
+          "type": "registry:component",
+          "target": "components/split-flap-display.tsx"
+        },
+        {
+          "path": "registry/split-flap/split-flap.css",
+          "type": "registry:style",
+          "target": "styles/split-flap.css"
+        }
+      ]
+    }
+  ]
+}

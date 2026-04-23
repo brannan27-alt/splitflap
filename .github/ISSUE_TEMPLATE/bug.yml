@@ -1,0 +1,34 @@
+name: Bug report
+description: Something isn't working as expected.
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug, plus steps to reproduce it.
+      placeholder: Tell us what you saw.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: What you thought would happen instead.
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser + version
+      placeholder: "e.g. Chrome 132, Safari 18"
+  - type: input
+    id: react
+    attributes:
+      label: React version
+      placeholder: "e.g. 19.0.0"
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: A CodeSandbox / StackBlitz / repo link helps a lot.
