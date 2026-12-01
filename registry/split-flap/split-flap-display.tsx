@@ -6,7 +6,11 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { SplitFlapSlat, computeFlipCount } from "./split-flap-slat";
+import {
+  SPLITFLAP_ALPHABET,
+  SplitFlapSlat,
+  computeFlipCount,
+} from "./split-flap-slat";
 
 interface Props {
   words: string[];
@@ -21,6 +25,9 @@ interface Props {
   holdMs?: number;
   stepMs?: number;
   slotStaggerMs?: number;
+  startDelayMs?: number;
+  initialOffset?: number;
+  onFlip?: () => void;
   size?: "default" | "xl" | "compact" | "hero";
   /** When this number changes, advance immediately to a new word. */
   refreshSignal?: number;
@@ -35,6 +42,17 @@ function padToSlots(word: string, slotCount: number): string[] {
   const chars: string[] = [];
   for (let i = 0; i < slotCount; i++) chars.push(upper[i] ?? " ");
   return chars;
+}
+
+function getInitialLetters(word: string, slotCount: number, offset: number): string[] {
+  return padToSlots(word, slotCount).map((letter) => {
+    const targetIndex = SPLITFLAP_ALPHABET.indexOf(letter);
+    if (targetIndex < 0) return " ";
+    const distance = offset % SPLITFLAP_ALPHABET.length;
+    return SPLITFLAP_ALPHABET[
+      (targetIndex - distance + SPLITFLAP_ALPHABET.length) % SPLITFLAP_ALPHABET.length
+    ];
+  });
 }
 
 function pickRandomExcluding(pool: string[], exclude: string[]): string {
@@ -65,6 +83,9 @@ export function SplitFlapDisplay({
   holdMs = 3000,
   stepMs = 110,
   slotStaggerMs = 40,
+  startDelayMs = 0,
+  initialOffset,
+  onFlip,
   size = "default",
   refreshSignal,
   autoRotate = true,
@@ -87,9 +108,15 @@ export function SplitFlapDisplay({
       previousLettersRef.current = seeded;
       setCurrentWord(anchorWord);
     } else {
-      setCurrentWord(words[0] ?? "");
+      const targetWord = words[0] ?? "";
+      if (initialOffset !== undefined) {
+        const seeded = getInitialLetters(targetWord, slotCount, initialOffset);
+        setInitialLetters(seeded);
+        previousLettersRef.current = seeded;
+      }
+      setCurrentWord(targetWord);
     }
-  }, [anchorWord, words, slotCount]);
+  }, [anchorWord, words, slotCount, initialOffset]);
 
   const targets = useMemo(
     () => (currentWord ? padToSlots(currentWord, slotCount) : Array(slotCount).fill(" ")),
@@ -167,8 +194,9 @@ export function SplitFlapDisplay({
           target={target}
           initialCurrent={initialLetters[i]}
           stepMs={stepMs}
-          startDelayMs={i * slotStaggerMs}
+          startDelayMs={startDelayMs + i * slotStaggerMs}
           minFlips={1}
+          onFlip={onFlip}
           size={size}
         />
       ))}

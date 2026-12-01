@@ -7,7 +7,15 @@
 
 import { useEffect, useRef, useState } from "react";
 
-export const SPLITFLAP_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789. ";
+export const SPLITFLAP_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.$+% ";
+
+function getLetterClassName(letter: string): string {
+  const colorClass = /^[0-9]$/.test(letter)
+    ? "splitflap-letter--numeric"
+    : "splitflap-letter--accent";
+  const widthClass = /[%$+MW]/.test(letter) ? " splitflap-letter--wide" : "";
+  return `splitflap-letter ${colorClass}${widthClass}`;
+}
 
 function nextChar(c: string): string {
   const i = SPLITFLAP_ALPHABET.indexOf(c);
@@ -123,6 +131,8 @@ export function SplitFlapSlat({
   const displayCurrent = staticLetter ?? current;
   const displayNext = frozenMidFlip ? nextChar(displayCurrent) : next;
   const showFlippers = frozenMidFlip || (isFlipping && displayNext !== null);
+  const topLetter =
+    showFlippers && displayNext !== null ? displayNext : displayCurrent;
 
   return (
     <span
@@ -139,12 +149,10 @@ export function SplitFlapSlat({
     >
       <span className="splitflap-inner">
         <span className="splitflap-half splitflap-half--top">
-          <span className="splitflap-letter">
-            {showFlippers && displayNext !== null ? displayNext : displayCurrent}
-          </span>
+          <span className={getLetterClassName(topLetter)}>{topLetter}</span>
         </span>
         <span className="splitflap-half splitflap-half--bottom">
-          <span className="splitflap-letter">{displayCurrent}</span>
+          <span className={getLetterClassName(displayCurrent)}>{displayCurrent}</span>
         </span>
         {showFlippers && displayNext !== null && (
           <>
@@ -154,7 +162,7 @@ export function SplitFlapSlat({
               }`}
               key={`ft-${displayCurrent}-${displayNext}`}
             >
-              <span className="splitflap-letter">{displayCurrent}</span>
+              <span className={getLetterClassName(displayCurrent)}>{displayCurrent}</span>
             </span>
             <span
               className={`splitflap-flipping-bottom${
@@ -162,7 +170,7 @@ export function SplitFlapSlat({
               }`}
               key={`fb-${displayCurrent}-${displayNext}`}
             >
-              <span className="splitflap-letter">{displayNext}</span>
+              <span className={getLetterClassName(displayNext)}>{displayNext}</span>
             </span>
           </>
         )}

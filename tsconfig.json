@@ -2,7 +2,7 @@
   "compilerOptions": {
     "target": "ES2020",
     "lib": ["ES2020", "DOM", "DOM.Iterable"],
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "module": "ESNext",
     "moduleResolution": "bundler",
     "strict": true,
@@ -12,8 +12,9 @@
     "allowJs": false,
     "noEmit": true,
     "isolatedModules": true,
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "types": ["vite/client"]
   },
-  "include": ["registry/**/*", "examples/**/*"],
+  "include": ["registry/split-flap/**/*", "preview/src/**/*", "vite.config.ts"],
   "exclude": ["node_modules"]
 }

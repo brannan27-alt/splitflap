@@ -13,6 +13,11 @@
     "shadcn",
     "shadcn-registry"
   ],
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 5173"
+  },
   "homepage": "https://codyshanley.com/playground/split-flap?utm_source=github&utm_medium=package_json&utm_campaign=split-flap",
   "repository": {
     "type": "git",
@@ -23,5 +28,12 @@
   "peerDependencies": {
     "react": ">=18",
     "react-dom": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0"
   }
 }

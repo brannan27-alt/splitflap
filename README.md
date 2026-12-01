@@ -14,6 +14,21 @@ Built by [Cody Shanley](https://codyshanley.com?utm_source=github&utm_medium=rea
 
 Pick whichever fits your project.
 
+## Local preview
+
+This repository includes a Vite + React preview of the split-flap components.
+Install dependencies and start the development server:
+
+```bash
+npm install
+npm run dev
+```
+
+The server listens on port `5173` and is reachable from GitHub Codespaces. Run
+`npm run build` to type-check the project and create a production build in
+`dist/`. The preview reuses the components and animation stylesheet in
+`registry/split-flap/`, including their Solari-style animation.
+
 ### Option 1 — shadcn CLI (recommended)
 
 ```bash
